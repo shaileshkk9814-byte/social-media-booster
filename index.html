@@ -76,9 +76,10 @@ const auth=firebase.auth();
 const provider=new firebase.auth.GoogleAuthProvider();
 
 function login(){
-document.getElementById("loginMessage").textContent="Opening Google Login...";
-auth.signInWithRedirect(provider).catch(function(error){
-document.getElementById("loginMessage").textContent=error.message;
+auth.signInWithPopup(provider).then(function(result){
+console.log("Login successful",result.user.email);
+}).catch(function(error){
+document.getElementById("loginMessage").textContent=error.code+" : "+error.message;
 });
 }
 
