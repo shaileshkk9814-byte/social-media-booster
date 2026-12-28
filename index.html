@@ -94,6 +94,9 @@ footer{text-align:center;background:#17172f;color:white;padding:20px}
 </select>
 <label>Profile / Video Link</label>
 <input id="link" type="url" placeholder="Paste your link" required>
+  <label>Service Price</label>
+<h2 id="servicePrice">Select a service</h2>
+<p>Advertising budget, if required, will be charged separately.</p>
 <label>Quantity</label>
 <select id="quantity" required>
 <option value="">Select Quantity</option>
@@ -256,6 +259,25 @@ list.appendChild(div);
 });
 }catch(e){list.textContent="Error: "+e.message;}
 }
+  const servicePrices = {
+  "Instagram Promotion": 299,
+  "Instagram Ads Management": 299,
+  "Instagram Organic Growth": 199,
+  "YouTube Promotion": 399,
+  "YouTube Ads Management": 399,
+  "YouTube Channel Audit": 149,
+  "Facebook Promotion": 299,
+  "Facebook Ads Management": 299,
+  "Facebook Page Growth": 199,
+  "Content Strategy": 199,
+  "Social Media Account Audit": 149
+};
+
+document.getElementById("service").addEventListener("change", function() {
+  const price = servicePrices[this.value];
+  document.getElementById("servicePrice").textContent =
+    price ? "₹" + price : "Select a service";
+});
 </script>
 </body>
 </html>
