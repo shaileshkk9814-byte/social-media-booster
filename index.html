@@ -215,25 +215,49 @@ loadOrders();
 }catch(error){msg.textContent="Error: "+error.message;}
 });
 
-async function loadOrders(){
+async function loadorders(){
+
 const user=auth.currentUser;
 if(!user)return;
+
 const list=document.getElementById("ordersList");
 list.textContent="Loading...";
+
 try{
-const snap=await db.collection("orders").where("uid","==",user.uid).get();
+
+const snap=await db.collection("orders")
+.where("uid","==",user.uid).get();
+
 list.innerHTML="";
-if(snap.empty){list.textContent="No orders yet.";return;}
-snap.forEach(doc=>{
-const o=doc.data();
-const div=document.createElement("div");
-div.className="order";
-div.textContent=o.service+" | Quantity: "+o.quantity+" | Status: "+o.status;
-list.appendChild(div);
-});
-}catch(e){list.textContent="Error: "+e.message;}
+
+if(snap.empty){
+list.textContent="No orders yet.";
+return;
 }
 
+snap.forEach(doc=>{
+
+const o=doc.data();
+
+const div=document.createElement("div");
+div.className="order";
+
+div.textContent=
+(o.service||"")+
+" | Quantity: "+(o.quantity||0)+
+" | Service Price: ₹"+(o.price||0)+
+" | Advertising Budget: ₹"+(o.budget||0)+
+" | Status: "+(o.status||"Pending");
+
+list.appendChild(div);
+
+});
+
+}catch(e){
+list.textContent="Error: "+e.message;
+}
+
+}
 async function loadAdminOrders(){
 const list=document.getElementById("adminOrders");
 list.textContent="Loading...";
