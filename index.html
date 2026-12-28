@@ -97,13 +97,27 @@ footer{text-align:center;background:#17172f;color:white;padding:20px}
   <label>Service Price</label>
 <h2 id="servicePrice">Select a service</h2>
 <p>Advertising budget, if required, will be charged separately.</p>
-<label>Quantity</label>
-<select id="quantity" required>
-<option value="">Select Quantity</option>
-<option value="100">100</option>
-<option value="500">500</option>
-<option value="1000">1000</option>
+<div id="quantityBox">
+<label>Custom Quantity</label>
+<input
+id="quantity"
+type="number"
+min="1"
+step="1"
+placeholder="Example: 450 or 2170">required
+</div>
+
+<div id="budgetBox" class="hidden">
+<label>Advertising Budget (₹)</label>
+<select id="budget">
+<option value="">Select Budget</option>
+<option value="100">₹100</option>
+<option value="500">₹500</option>
+<option value="1000">₹1000</option>
+<option value="2000">₹2000</option>
+<option value="5000">₹5000</option>
 </select>
+</div>
 <label>Message</label>
 <input id="details" placeholder="Your requirements">
 <button type="submit">Submit Order</button>
@@ -188,7 +202,8 @@ email:user.email||"",
 uid:user.uid,
 service:document.getElementById("service").value,
 link:document.getElementById("link").value,
-quantity:Number(document.getElementById("quantity").value),
+quantity: Number(quantityInput.value) || 0,
+budget: Number(budgetInput.value) || 0,
 details:document.getElementById("details").value,
 status:"Pending",
 createdAt:firebase.firestore.FieldValue.serverTimestamp()
@@ -277,6 +292,23 @@ document.getElementById("service").addEventListener("change", function() {
   const price = servicePrices[this.value];
   document.getElementById("servicePrice").textContent =
     price ? "₹" + price : "Select a service";
+});
+  const quantityBox = document.getElementById("quantityBox");
+const budgetBox = document.getElementById("budgetBox");
+const quantityInput = document.getElementById("quantity");
+const budgetInput = document.getElementById("budget");
+
+document.getElementById("service").addEventListener("change", function() {
+  const service = this.value;
+
+  const isPromotion = service.includes("Promotion") ||
+                      service.includes("Ads Management");
+
+  quantityBox.classList.toggle("hidden", isPromotion);
+  budgetBox.classList.toggle("hidden", !isPromotion);
+
+  quantityInput.required = !isPromotion;
+  budgetInput.required = isPromotion;
 });
 </script>
 </body>
