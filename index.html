@@ -342,6 +342,33 @@ document.getElementById("service").addEventListener("change", function() {
   quantityInput.required = !isPromotion;
   budgetInput.required = isPromotion;
 });
+  async function loadOrders() {
+  const ordersBox = document.getElementById("orders");
+
+  if (!ordersBox) return;
+
+  ordersBox.textContent = "Orders loading...";
+
+  try {
+    const response = await fetch(
+      "https://social-media-payment.shaileshkk9814.workers.dev",
+      {
+        method: "GET"
+      }
+    );
+
+    const data = await response.json();
+
+    if (data.success === false) {
+      ordersBox.textContent = "Orders could not be loaded.";
+      return;
+    }
+
+    ordersBox.textContent = JSON.stringify(data);
+  } catch (error) {
+    ordersBox.textContent = "Unable to load orders.";
+  }
+  }
 </script>
 </body>
 </html>
