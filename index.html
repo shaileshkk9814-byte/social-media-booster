@@ -210,7 +210,7 @@ details:document.getElementById("details").value,
 status:"Pending",
 createdAt:firebase.firestore.FieldValue.serverTimestamp()
 });
-msg.textContent="Order submitted successfully!";
+msg.textContent="Order saved. Opening payment...";
 this.reset();
 loadOrders();
 }catch(error){msg.textContent="Error: "+error.message;}
