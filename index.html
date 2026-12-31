@@ -280,7 +280,9 @@ idToken:token
 const result = await response.json();
 
 if(!response.ok || !result.success){
-throw Error(result.message || "Payment server error");
+throw Error(
+  result.message + " : " + JSON.stringify(result.details)
+);
 }
 
 return result;
