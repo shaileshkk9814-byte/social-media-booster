@@ -5,6 +5,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Social Media Booster</title>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial;background:#f3f4fa;color:#20213a}
@@ -13,14 +19,17 @@ header{background:#17172f;color:white;text-align:center;padding:20px}
 .container{max-width:900px;margin:auto;padding:15px}
 .card{background:white;padding:20px;border-radius:12px;margin:15px 0;box-shadow:0 2px 10px #ddd}
 button{background:#ffca45;border:0;padding:12px 18px;border-radius:8px;font-weight:bold;cursor:pointer;margin:5px}
-input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:7px}
+input,select,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:7px}
+textarea{min-height:80px}
 .hidden{display:none}
-.order{border:1px solid #ddd;padding:12px;border-radius:8px;margin:10px 0}
-small{color:#666}
+.order{border:1px solid #ddd;padding:12px;border-radius:8px;margin:10px 0;overflow-wrap:anywhere}
+.price{color:#4434ad;font-weight:bold}
+.note{background:#fff5d9;padding:12px;border-radius:8px;font-size:14px}
 footer{text-align:center;background:#17172f;color:white;padding:20px}
+button:disabled{opacity:.5;cursor:not-allowed}
 </style>
-  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 </head>
+
 <body>
 
 <header>
@@ -36,76 +45,72 @@ footer{text-align:center;background:#17172f;color:white;padding:20px}
 </div>
 
 <div class="container">
+
 <div class="card">
 <h2>💰 Our Pricing</h2>
-
-<div class="order">
-<h3>Instagram Promotion</h3>
-<h2>₹299</h2>
-<p>Instagram पर पोस्ट प्रमोशन</p>
+<div class="order"><h3>Instagram Promotion</h3><h2>₹299</h2></div>
+<div class="order"><h3>Facebook Promotion</h3><h2>₹299</h2></div>
+<div class="order"><h3>YouTube Promotion</h3><h2>₹399</h2></div>
+<div class="order"><h3>Instagram Organic Growth</h3><h2>₹199</h2></div>
+<div class="order"><h3>YouTube Channel Audit</h3><h2>₹149</h2></div>
+<div class="order"><h3>Social Media Account Audit</h3><h2>₹149</h2></div>
+<p class="note">Advertisement budget अलग से लिया जाएगा। Campaign results और engagement की कोई निश्चित गारंटी नहीं है।</p>
 </div>
-
-<div class="order">
-<h3>Facebook Promotion</h3>
-<h2>₹299</h2>
-<p>Facebook पर पोस्ट प्रमोशन</p>
-</div>
-
-<div class="order">
-<h3>YouTube Promotion</h3>
-<h2>₹399</h2>
-<p>YouTube वीडियो प्रमोशन</p>
-</div>
-
-<div class="order">
-<h3>Social Media Account Audit</h3>
-<h2>₹149</h2>
-<p>अकाउंट की जानकारी और सुधार सुझाव</p>
-</div>
-</div>  
 
 <div id="dashboard" class="card hidden">
-<h2>My Dashboard</h2>
+<h2>👤 My Dashboard</h2>
 <p id="userName"></p>
 <p id="userEmail"></p>
 <button onclick="logout()">Logout</button>
 </div>
 
 <div id="booking" class="card hidden">
-<h2>📦 Book Promotion</h2>
+<h2>📦 Book Your Service</h2>
+
 <form id="orderForm">
-<label>Platform</label>
+
+<label>Select Service</label>
 <select id="service" required>
 <option value="">Select Service</option>
-
-<option value="Instagram Promotion">Instagram Promotion</option>
-<option value="Instagram Ads Management">Instagram Ads Management</option>
-<option value="Instagram Organic Growth">Instagram Organic Growth</option>
-
-<option value="YouTube Promotion">YouTube Promotion</option>
-<option value="YouTube Ads Management">YouTube Ads Management</option>
-<option value="YouTube Channel Audit">YouTube Channel Audit</option>
-
-<option value="Facebook Promotion">Facebook Promotion</option>
-<option value="Facebook Ads Management">Facebook Ads Management</option>
-<option value="Facebook Page Growth">Facebook Page Growth</option>
-
-<option value="Content Strategy">Content Strategy</option>
-<option value="Social Media Account Audit">Social Media Account Audit</option>
+<option>Instagram Promotion</option>
+<option>Instagram Ads Management</option>
+<option>Instagram Organic Growth</option>
+<option>YouTube Promotion</option>
+<option>YouTube Ads Management</option>
+<option>YouTube Channel Audit</option>
+<option>Facebook Promotion</option>
+<option>Facebook Ads Management</option>
+<option>Facebook Page Growth</option>
+<option>Content Strategy</option>
+<option>Social Media Account Audit</option>
 </select>
-<label>Profile / Video Link</label>
-<input id="link" type="url" placeholder="Paste your link" required>
-  <label>Service Price</label>
-<h2 id="servicePrice">Select a service</h2>
-<p>Advertising budget, if required, will be charged separately.</p>
+
+<label>Campaign Goal</label>
+<select id="goal" required>
+<option value="">Select Goal</option>
+<option>Likes</option>
+<option>Followers</option>
+<option>Comments</option>
+<option>Views</option>
+<option>Saves</option>
+<option>Shares</option>
+<option>Subscribers</option>
+<option>Reach</option>
+<option>Website Traffic</option>
+<option>Brand Awareness</option>
+<option>Account Improvement</option>
+</select>
+
+<label>Profile / Video / Post Link</label>
+<input id="link" type="url" placeholder="Paste your social media link" required>
+
+<label>Service Price</label>
+<h2 class="price" id="servicePrice">Select a service</h2>
+
 <div id="quantityBox">
-<label>Custom Quantity</label>
-<input
-id="quantity"
-type="number"
-min="1"
-step="1"
-placeholder="Example: 450 or 2170">required
+<label>Requested Quantity / Campaign Scale</label>
+<input id="quantity" type="number" min="1" step="1" placeholder="Example: 450 or 2170">
+<small>यह आपकी मांग है, किसी निश्चित engagement की गारंटी नहीं।</small>
 </div>
 
 <div id="budgetBox" class="hidden">
@@ -117,19 +122,26 @@ placeholder="Example: 450 or 2170">required
 <option value="1000">₹1000</option>
 <option value="2000">₹2000</option>
 <option value="5000">₹5000</option>
+<option value="10000">₹10000</option>
 </select>
 </div>
-<label>Message</label>
-<input id="details" placeholder="Your requirements">
-<button type="submit">Submit Order</button>
+
+<label>Additional Details</label>
+<textarea id="details" placeholder="Write your requirements"></textarea>
+
+<p id="totalPrice">Total: ₹0</p>
+
+<button id="submitBtn" type="submit">Submit Order & Pay</button>
+
 </form>
+
 <p id="orderMessage"></p>
 </div>
 
 <div id="myOrders" class="card hidden">
 <h2>📋 My Orders</h2>
 <div id="ordersList"></div>
-<button onclick="loadOrders()">Refresh</button>
+<button onclick="loadOrders()">Refresh Orders</button>
 </div>
 
 <div id="adminPanel" class="card hidden">
@@ -141,11 +153,10 @@ placeholder="Example: 450 or 2170">required
 
 </div>
 
-<footer>© 2026 Social Media Booster</footer>
-
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<footer>
+<p>© 2026 Social Media Booster</p>
+<p>Customer Support | Terms & Conditions</p>
+</footer>
 
 <script>
 const firebaseConfig = {
@@ -159,22 +170,79 @@ measurementId: "G-DYCJHR5BJJ"
 };
 
 firebase.initializeApp(firebaseConfig);
-const auth=firebase.auth();
-const db=firebase.firestore();
-const provider=new firebase.auth.GoogleAuthProvider();
-const ADMIN_EMAIL="shaileshkk9814@gmail.com";
+
+const auth = firebase.auth();
+const db = firebase.firestore();
+const provider = new firebase.auth.GoogleAuthProvider();
+
+const ADMIN_EMAIL = "shaileshkk9814@gmail.com";
+
+const WORKER_URL =
+"https://social-media-payment.shaileshkk9814.workers.dev";
+
+const servicePrices = {
+"Instagram Promotion":299,
+"Instagram Ads Management":299,
+"Instagram Organic Growth":199,
+"YouTube Promotion":399,
+"YouTube Ads Management":399,
+"YouTube Channel Audit":149,
+"Facebook Promotion":299,
+"Facebook Ads Management":299,
+"Facebook Page Growth":199,
+"Content Strategy":199,
+"Social Media Account Audit":149
+};
+
+const service = document.getElementById("service");
+const quantityInput = document.getElementById("quantity");
+const budgetInput = document.getElementById("budget");
+const quantityBox = document.getElementById("quantityBox");
+const budgetBox = document.getElementById("budgetBox");
+
+function isPromotion(name){
+return name.includes("Promotion") ||
+name.includes("Ads Management");
+}
+
+function updatePrice(){
+const name = service.value;
+const price = servicePrices[name] || 0;
+const promo = isPromotion(name);
+
+document.getElementById("servicePrice").textContent =
+price ? "₹" + price : "Select a service";
+
+quantityBox.classList.toggle("hidden",promo);
+budgetBox.classList.toggle("hidden",!promo);
+
+quantityInput.required = !promo;
+budgetInput.required = promo;
+
+if(!promo) budgetInput.value = "";
+
+const budget = Number(budgetInput.value) || 0;
+document.getElementById("totalPrice").textContent =
+"Total: ₹" + (price + budget);
+}
+
+service.addEventListener("change",updatePrice);
+budgetInput.addEventListener("change",updatePrice);
 
 function login(){
 auth.signInWithPopup(provider).catch(e=>{
-document.getElementById("message").textContent=e.message;
+document.getElementById("message").textContent =
+"Login Error: " + e.message;
 });
 }
 
-function logout(){auth.signOut();}
+function logout(){
+auth.signOut();
+}
 
 auth.onAuthStateChanged(user=>{
-const logged=!!user;
-const admin=logged && user.email===ADMIN_EMAIL;
+const logged = !!user;
+const admin = logged && user.email === ADMIN_EMAIL;
 
 document.getElementById("loginBtn").classList.toggle("hidden",logged);
 document.getElementById("dashboard").classList.toggle("hidden",!logged);
@@ -183,193 +251,309 @@ document.getElementById("myOrders").classList.toggle("hidden",!logged || admin);
 document.getElementById("adminPanel").classList.toggle("hidden",!admin);
 
 if(user){
-document.getElementById("userName").textContent="Welcome "+(user.displayName||"Customer");
-document.getElementById("userEmail").textContent=user.email||"";
+document.getElementById("userName").textContent =
+"Welcome " + (user.displayName || "Customer");
+
+document.getElementById("userEmail").textContent =
+user.email || "";
+
 if(admin) loadAdminOrders();
 else loadOrders();
 }
 });
 
+async function callWorker(data){
+const user = auth.currentUser;
+if(!user) throw Error("Please login first");
+
+const token = await user.getIdToken();
+
+const response = await fetch(WORKER_URL,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+...data,
+idToken:token
+})
+});
+
+const result = await response.json();
+
+if(!response.ok || !result.success){
+throw Error(result.message || "Payment server error");
+}
+
+return result;
+}
+
 document.getElementById("orderForm").addEventListener("submit",async function(e){
 e.preventDefault();
-const user=auth.currentUser;
-if(!user)return;
-const msg=document.getElementById("orderMessage");
-msg.textContent="Submitting...";
+
+const user = auth.currentUser;
+if(!user){
+alert("Please login first");
+return;
+}
+
+const name = service.value;
+const price = servicePrices[name];
+const promo = isPromotion(name);
+const budget = promo ? Number(budgetInput.value) : 0;
+const quantity = promo ? 0 : Number(quantityInput.value);
+
+if(!price){
+alert("Please select a service");
+return;
+}
+
+if(promo && (!Number.isInteger(budget) || budget < 100 || budget > 100000)){
+alert("Please select a valid advertising budget");
+return;
+}
+
+if(!promo && (!Number.isInteger(quantity) || quantity < 1)){
+alert("Please enter a valid quantity");
+return;
+}
+
+const btn = document.getElementById("submitBtn");
+const msg = document.getElementById("orderMessage");
+
+btn.disabled = true;
+msg.textContent = "Saving order...";
+
+let orderRef = null;
+
 try{
-await db.collection("orders").add({
-customerName:user.displayName||"Customer",
-email:user.email||"",
+
+orderRef = await db.collection("orders").add({
+customerName:user.displayName || "Customer",
+email:user.email || "",
 uid:user.uid,
-service:document.getElementById("service").value,
-link:document.getElementById("link").value,
-quantity: Number(quantityInput.value) || 0,
-  price: servicePrices[document.getElementById("service").value] || 0,
-budget: Number(budgetInput.value) || 0,
-details:document.getElementById("details").value,
+service:name,
+goal:document.getElementById("goal").value,
+link:document.getElementById("link").value.trim(),
+quantity:quantity,
+price:price,
+budget:budget,
+details:document.getElementById("details").value.trim(),
 status:"Pending",
 createdAt:firebase.firestore.FieldValue.serverTimestamp()
 });
-msg.textContent="Order saved. Opening payment...";
-this.reset();
+
+msg.textContent = "Creating secure payment...";
+
+const paymentOrder = await callWorker({
+action:"create_order",
+orderId:orderRef.id
+});
+
+const options = {
+key:paymentOrder.key_id,
+amount:paymentOrder.amount,
+currency:paymentOrder.currency,
+name:"Social Media Booster",
+description:name,
+order_id:paymentOrder.order_id,
+
+handler:async function(response){
+msg.textContent = "Verifying payment...";
+
+try{
+
+await callWorker({
+action:"verify_payment",
+orderId:orderRef.id,
+razorpay_order_id:response.razorpay_order_id,
+razorpay_payment_id:response.razorpay_payment_id,
+razorpay_signature:response.razorpay_signature
+});
+
+msg.textContent =
+"Payment successful! Your order is Paid.";
+
+document.getElementById("orderForm").reset();
+updatePrice();
 loadOrders();
-}catch(error){msg.textContent="Error: "+error.message;}
+
+}catch(error){
+msg.textContent =
+"Payment verification failed: " + error.message +
+". Please contact support.";
+}
+
+},
+
+modal:{
+ondismiss:function(){
+msg.textContent =
+"Payment window closed. Your order is still Pending. Contact support before retrying.";
+btn.disabled = false;
+}
+}
+};
+
+const checkout = new Razorpay(options);
+
+checkout.on("payment.failed",function(response){
+msg.textContent =
+"Payment failed: " +
+(response.error.description || "Please try again with a new order.");
+btn.disabled = false;
+});
+
+checkout.open();
+
+}catch(error){
+
+msg.textContent = "Error: " + error.message;
+btn.disabled = false;
+
+}
+
 });
 
 async function loadOrders(){
 
-const user=auth.currentUser;
-if(!user)return;
+const user = auth.currentUser;
+if(!user) return;
 
-const list=document.getElementById("ordersList");
-list.textContent="Loading...";
+const list = document.getElementById("ordersList");
+list.textContent = "Loading...";
 
 try{
 
-const snap=await db.collection("orders")
-.where("uid","==",user.uid).get();
+const snap = await db.collection("orders")
+.where("uid","==",user.uid)
+.get();
 
-list.innerHTML="";
+list.innerHTML = "";
 
 if(snap.empty){
-list.textContent="No orders yet.";
+list.textContent = "No orders yet.";
 return;
 }
 
 snap.forEach(doc=>{
 
-const o=doc.data();
+const o = doc.data();
+const div = document.createElement("div");
+div.className = "order";
 
-const div=document.createElement("div");
-div.className="order";
+const title = document.createElement("h3");
+title.textContent = o.service || "";
 
-div.textContent=
-(o.service||"")+
-" | Quantity: "+(o.quantity||0)+
-" | Service Price: ₹"+(o.price||0)+
-" | Advertising Budget: ₹"+(o.budget||0)+
-" | Status: "+(o.status||"Pending");
+const info = document.createElement("p");
+info.textContent = "Goal: " + (o.goal || "-");
 
+const amount = document.createElement("p");
+amount.textContent =
+"Service: ₹" + (o.price || 0) +
+" | Budget: ₹" + (o.budget || 0);
+
+const status = document.createElement("p");
+status.textContent = "Status: " + (o.status || "Pending");
+
+div.append(title,info,amount,status);
 list.appendChild(div);
 
 });
 
-}catch(e){
-list.textContent="Error: "+e.message;
+}catch(error){
+list.textContent = "Error: " + error.message;
 }
 
 }
+
 async function loadAdminOrders(){
-const list=document.getElementById("adminOrders");
-list.textContent="Loading...";
-if(!auth.currentUser || auth.currentUser.email!==ADMIN_EMAIL)return;
-try{
-const snap=await db.collection("orders").get();
-list.innerHTML="";
-if(snap.empty){list.textContent="No orders found.";return;}
-snap.forEach(doc=>{
-const o=doc.data();
-const div=document.createElement("div");
-div.className="order";
-const title=document.createElement("h3");
-title.textContent=o.service+" - "+o.quantity;
-const info=document.createElement("p");
-info.textContent=(o.customerName||"Customer")+" | "+(o.email||"");
-  const price=document.createElement("p");
-price.textContent="Service Price: ₹"+(o.price||0);
 
-const budget=document.createElement("p");
-budget.textContent="Advertising Budget: ₹"+(o.budget||0);
-const link=document.createElement("p");
-link.textContent=o.link||"";
-const status=document.createElement("p");
-status.textContent="Status: "+(o.status||"Pending");
-const select=document.createElement("select");
-["Pending","Processing","Completed"].forEach(s=>{
-const option=document.createElement("option");
-option.value=s;option.textContent=s;
-if(s===(o.status||"Pending"))option.selected=true;
+const list = document.getElementById("adminOrders");
+
+if(!auth.currentUser ||
+auth.currentUser.email !== ADMIN_EMAIL){
+list.textContent = "Admin access required.";
+return;
+}
+
+list.textContent = "Loading...";
+
+try{
+
+const snap = await db.collection("orders").get();
+
+list.innerHTML = "";
+
+if(snap.empty){
+list.textContent = "No orders found.";
+return;
+}
+
+snap.forEach(doc=>{
+
+const o = doc.data();
+
+const div = document.createElement("div");
+div.className = "order";
+
+const title = document.createElement("h3");
+title.textContent = (o.service || "Service") +
+" - " + (o.quantity || 0);
+
+const info = document.createElement("p");
+info.textContent =
+(o.customerName || "Customer") + " | " + (o.email || "");
+
+const link = document.createElement("p");
+link.textContent = "Link: " + (o.link || "");
+
+const price = document.createElement("p");
+price.textContent = "Service Price: ₹" + (o.price || 0);
+
+const budget = document.createElement("p");
+budget.textContent = "Advertising Budget: ₹" + (o.budget || 0);
+
+const status = document.createElement("p");
+status.textContent = "Status: " + (o.status || "Pending");
+
+const payment = document.createElement("p");
+payment.textContent = "Payment ID: " + (o.paymentId || "Not paid");
+
+const select = document.createElement("select");
+
+["Pending","Paid","Processing","Completed","Cancelled"].forEach(s=>{
+const option = document.createElement("option");
+option.value = s;
+option.textContent = s;
+if(s === (o.status || "Pending")) option.selected = true;
 select.appendChild(option);
 });
-const save=document.createElement("button");
-save.textContent="Update Status";
-save.onclick=async()=>{
+
+const save = document.createElement("button");
+save.textContent = "Update Status";
+
+save.onclick = async()=>{
 try{
-await db.collection("orders").doc(doc.id).update({status:select.value});
-status.textContent="Status: "+select.value;
+await db.collection("orders").doc(doc.id).update({
+status:select.value
+});
+status.textContent = "Status: " + select.value;
 alert("Status updated!");
-}catch(e){alert("Error: "+e.message);}
-};
-div.append(title,info,link,status,select,save);
-  div.appendChild(price);
-div.appendChild(budget);
-list.appendChild(div);
-});
-}catch(e){list.textContent="Error: "+e.message;}
+}catch(error){
+alert("Error: " + error.message);
 }
-  const servicePrices = {
-  "Instagram Promotion": 299,
-  "Instagram Ads Management": 299,
-  "Instagram Organic Growth": 199,
-  "YouTube Promotion": 399,
-  "YouTube Ads Management": 399,
-  "YouTube Channel Audit": 149,
-  "Facebook Promotion": 299,
-  "Facebook Ads Management": 299,
-  "Facebook Page Growth": 199,
-  "Content Strategy": 199,
-  "Social Media Account Audit": 149
 };
 
-document.getElementById("service").addEventListener("change", function() {
-  const price = servicePrices[this.value];
-  document.getElementById("servicePrice").textContent =
-    price ? "₹" + price : "Select a service";
+div.append(title,info,link,price,budget,payment,status,select,save);
+list.appendChild(div);
+
 });
-  const quantityBox = document.getElementById("quantityBox");
-const budgetBox = document.getElementById("budgetBox");
-const quantityInput = document.getElementById("quantity");
-const budgetInput = document.getElementById("budget");
 
-document.getElementById("service").addEventListener("change", function() {
-  const service = this.value;
+}catch(error){
+list.textContent = "Error: " + error.message;
+}
 
-  const isPromotion = service.includes("Promotion") ||
-                      service.includes("Ads Management");
-
-  quantityBox.classList.toggle("hidden", isPromotion);
-  budgetBox.classList.toggle("hidden", !isPromotion);
-
-  quantityInput.required = !isPromotion;
-  budgetInput.required = isPromotion;
-});
-  async function loadOrders() {
-  const ordersBox = document.getElementById("orders");
-
-  if (!ordersBox) return;
-
-  ordersBox.textContent = "Orders loading...";
-
-  try {
-    const response = await fetch(
-      "https://social-media-payment.shaileshkk9814.workers.dev",
-      {
-        method: "GET"
-      }
-    );
-
-    const data = await response.json();
-
-    if (data.success === false) {
-      ordersBox.textContent = "Orders could not be loaded.";
-      return;
-    }
-
-    ordersBox.textContent = JSON.stringify(data);
-  } catch (error) {
-    ordersBox.textContent = "Unable to load orders.";
-  }
-  }
+}
 </script>
+
 </body>
 </html>
